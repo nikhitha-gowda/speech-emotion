@@ -1,0 +1,297 @@
+{
+  "generated_at": "2026-03-25T09:10:42",
+  "model": {
+    "name": "wav2vec2_emotion_transfer",
+    "display_name": "Emotion-Pretrained Wav2Vec2 Transfer",
+    "description": "Transfer-learned Wav2Vec2 audio classifier initialized from an emotion-recognition checkpoint and adapted to this project's six-class speech-emotion dataset",
+    "architecture": "wav2vec2_audio_classification",
+    "parameters": {
+      "pretrained_model_id": "Dpngtm/wav2vec2-emotion-recognition",
+      "train_batch_size": 2,
+      "eval_batch_size": 2,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 1.5e-05,
+      "weight_decay": 0.0001,
+      "epochs": 5,
+      "label_smoothing": 0.0,
+      "freeze_feature_encoder": true,
+      "unfreeze_last_n_layers": 2,
+      "best_validation_macro_f1": 0.767162385756787,
+      "device": "cuda"
+    },
+    "feature_config": {
+      "sample_rate": 16000,
+      "duration_seconds": 6,
+      "input_representation": "raw_waveform_transformer",
+      "backbone_model_id": "Dpngtm/wav2vec2-emotion-recognition",
+      "input_channels": 1
+    }
+  },
+  "dataset": {
+    "total_samples": 7442,
+    "train_samples": 5209,
+    "validation_samples": 1116,
+    "test_samples": 1117,
+    "labels": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "label_distribution": {
+      "angry": 1271,
+      "disgust": 1271,
+      "fear": 1271,
+      "happy": 1271,
+      "neutral": 1087,
+      "sad": 1271
+    }
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.4306355767891763,
+        "train_accuracy": 0.5308120560568247,
+        "validation_loss": 0.8397439764712447,
+        "validation_accuracy": 0.767921146953405,
+        "validation_macro_f1": 0.7644670621503501,
+        "learning_rate": 1.4970775946359643e-05
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.8513641747329395,
+        "train_accuracy": 0.7293146477250911,
+        "validation_loss": 0.7012047725178863,
+        "validation_accuracy": 0.7706093189964157,
+        "validation_macro_f1": 0.767162385756787,
+        "learning_rate": 1.3991842978259608e-05
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.7826164092022527,
+        "train_accuracy": 0.7312344019965444,
+        "validation_loss": 0.6823092304357063,
+        "validation_accuracy": 0.7670250896057348,
+        "validation_macro_f1": 0.7639225256270664,
+        "learning_rate": 1.1797255357522195e-05
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.7285055745658364,
+        "train_accuracy": 0.7387214436552121,
+        "validation_loss": 0.6753167086831664,
+        "validation_accuracy": 0.767921146953405,
+        "validation_macro_f1": 0.7649315663969357,
+        "learning_rate": 8.7979689037358e-06
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.7393663955695411,
+        "train_accuracy": 0.7431368784795546,
+        "validation_loss": 0.6736591988540251,
+        "validation_accuracy": 0.767921146953405,
+        "validation_macro_f1": 0.7647681406520513,
+        "learning_rate": 5.555626365246004e-06
+      }
+    ],
+    "class_weights": {
+      "angry": 0.9732630848884583,
+      "disgust": 0.9721695184707642,
+      "fear": 0.9721695184707642,
+      "happy": 0.9732630848884583,
+      "neutral": 1.1369656324386597,
+      "sad": 0.9721695184707642
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.7706093189964157,
+    "balanced_accuracy": 0.7750828223676463,
+    "macro_precision": 0.7754626903912768,
+    "macro_recall": 0.7750828223676463,
+    "macro_f1": 0.767162385756787,
+    "weighted_precision": 0.7766665370096788,
+    "weighted_recall": 0.7706093189964157,
+    "weighted_f1": 0.7656977415440804
+  },
+  "test_metrics": {
+    "accuracy": 0.7833482542524619,
+    "balanced_accuracy": 0.7876098639622535,
+    "macro_precision": 0.7906365037811827,
+    "macro_recall": 0.7876098639622535,
+    "macro_f1": 0.7815087396616561,
+    "weighted_precision": 0.7911738522347103,
+    "weighted_recall": 0.7833482542524619,
+    "weighted_f1": 0.7797268916418071
+  },
+  "classification_report": [
+    {
+      "label": "angry",
+      "precision": 0.7171314741035857,
+      "recall": 0.9424083769633508,
+      "f1_score": 0.8144796380090498,
+      "support": 191
+    },
+    {
+      "label": "disgust",
+      "precision": 0.8545454545454545,
+      "recall": 0.7382198952879581,
+      "f1_score": 0.7921348314606742,
+      "support": 191
+    },
+    {
+      "label": "fear",
+      "precision": 0.7792207792207793,
+      "recall": 0.631578947368421,
+      "f1_score": 0.6976744186046512,
+      "support": 190
+    },
+    {
+      "label": "happy",
+      "precision": 0.8598726114649682,
+      "recall": 0.7068062827225131,
+      "f1_score": 0.7758620689655172,
+      "support": 191
+    },
+    {
+      "label": "neutral",
+      "precision": 0.7696078431372549,
+      "recall": 0.9631901840490797,
+      "f1_score": 0.8555858310626703,
+      "support": 163
+    },
+    {
+      "label": "sad",
+      "precision": 0.7634408602150538,
+      "recall": 0.743455497382199,
+      "f1_score": 0.753315649867374,
+      "support": 191
+    },
+    {
+      "label": "macro avg",
+      "precision": 0.7906365037811827,
+      "recall": 0.7876098639622535,
+      "f1_score": 0.7815087396616561,
+      "support": 1117
+    },
+    {
+      "label": "weighted avg",
+      "precision": 0.7911738522347103,
+      "recall": 0.7833482542524619,
+      "f1_score": 0.7797268916418071,
+      "support": 1117
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "counts": [
+      [
+        180,
+        5,
+        0,
+        2,
+        1,
+        3
+      ],
+      [
+        22,
+        141,
+        8,
+        4,
+        4,
+        12
+      ],
+      [
+        13,
+        7,
+        120,
+        11,
+        13,
+        26
+      ],
+      [
+        32,
+        5,
+        11,
+        135,
+        7,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        3,
+        157,
+        2
+      ],
+      [
+        4,
+        7,
+        14,
+        2,
+        22,
+        142
+      ]
+    ],
+    "normalized": [
+      [
+        0.9424,
+        0.0262,
+        0.0,
+        0.0105,
+        0.0052,
+        0.0157
+      ],
+      [
+        0.1152,
+        0.7382,
+        0.0419,
+        0.0209,
+        0.0209,
+        0.0628
+      ],
+      [
+        0.0684,
+        0.0368,
+        0.6316,
+        0.0579,
+        0.0684,
+        0.1368
+      ],
+      [
+        0.1675,
+        0.0262,
+        0.0576,
+        0.7068,
+        0.0366,
+        0.0052
+      ],
+      [
+        0.0,
+        0.0,
+        0.0061,
+        0.0184,
+        0.9632,
+        0.0123
+      ],
+      [
+        0.0209,
+        0.0366,
+        0.0733,
+        0.0105,
+        0.1152,
+        0.7435
+      ]
+    ]
+  }
+}

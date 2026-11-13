@@ -1,0 +1,273 @@
+{
+  "generated_at": "2026-03-20T00:37:11",
+  "model": {
+    "name": "crnn_log_mel",
+    "display_name": "Residual CNN + BiGRU + Attention",
+    "description": "Residual spectrogram classifier with multi-channel log-mel inputs, bidirectional GRU temporal modeling, and attention pooling for speech-emotion recognition",
+    "architecture": "rescnn_bigru_attention",
+    "parameters": {
+      "epochs_trained": 2,
+      "batch_size": 32,
+      "learning_rate": 0.0008,
+      "weight_decay": 0.0002,
+      "early_stopping_patience": 6,
+      "label_smoothing": 0.05,
+      "input_shape": [
+        3,
+        128,
+        130
+      ],
+      "best_validation_macro_f1": 0.3788187369197233,
+      "device": "cpu"
+    },
+    "feature_config": {
+      "sample_rate": 22050,
+      "duration_seconds": 3,
+      "n_mels": 128,
+      "n_fft": 2048,
+      "hop_length": 512,
+      "input_representation": "log_mel_delta_stack",
+      "input_channels": 3
+    }
+  },
+  "dataset": {
+    "total_samples": 7442,
+    "train_samples": 5209,
+    "validation_samples": 1116,
+    "test_samples": 1117,
+    "labels": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "label_distribution": {
+      "angry": 1271,
+      "disgust": 1271,
+      "fear": 1271,
+      "happy": 1271,
+      "neutral": 1087,
+      "sad": 1271
+    }
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.6744283977363177,
+        "train_accuracy": 0.2614705317719332,
+        "validation_loss": 1.5381888228078042,
+        "validation_accuracy": 0.3611111111111111,
+        "validation_macro_f1": 0.3028171041226653,
+        "learning_rate": 0.00046540480326575664
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.5470658453532888,
+        "train_accuracy": 0.3555384910731426,
+        "validation_loss": 1.3843248693746477,
+        "validation_accuracy": 0.4381720430107527,
+        "validation_macro_f1": 0.3788187369197233,
+        "learning_rate": 4.2291860454972247e-07
+      }
+    ],
+    "class_weights": {
+      "angry": 0.9732630848884583,
+      "disgust": 0.9721695184707642,
+      "fear": 0.9721695184707642,
+      "happy": 0.9732630848884583,
+      "neutral": 1.1369656324386597,
+      "sad": 0.9721695184707642
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.4381720430107527,
+    "balanced_accuracy": 0.4453289537079457,
+    "macro_precision": 0.4390553081127273,
+    "macro_recall": 0.4453289537079457,
+    "macro_f1": 0.3788187369197233,
+    "weighted_precision": 0.44025964890125546,
+    "weighted_recall": 0.4381720430107527,
+    "weighted_f1": 0.37542802629991134
+  },
+  "test_metrics": {
+    "accuracy": 0.44136078782453,
+    "balanced_accuracy": 0.4453359130972325,
+    "macro_precision": 0.44848105986862946,
+    "macro_recall": 0.4453359130972325,
+    "macro_f1": 0.38300183009168154,
+    "weighted_precision": 0.451457006649625,
+    "weighted_recall": 0.44136078782453,
+    "weighted_f1": 0.38218548616776926
+  },
+  "classification_report": [
+    {
+      "label": "angry",
+      "precision": 0.5110410094637224,
+      "recall": 0.8481675392670157,
+      "f1_score": 0.6377952755905512,
+      "support": 191
+    },
+    {
+      "label": "disgust",
+      "precision": 0.4585987261146497,
+      "recall": 0.3769633507853403,
+      "f1_score": 0.41379310344827586,
+      "support": 191
+    },
+    {
+      "label": "fear",
+      "precision": 0.5,
+      "recall": 0.005263157894736842,
+      "f1_score": 0.010416666666666666,
+      "support": 190
+    },
+    {
+      "label": "happy",
+      "precision": 0.3953488372093023,
+      "recall": 0.17801047120418848,
+      "f1_score": 0.24548736462093862,
+      "support": 191
+    },
+    {
+      "label": "neutral",
+      "precision": 0.32792207792207795,
+      "recall": 0.6196319018404908,
+      "f1_score": 0.4288747346072187,
+      "support": 163
+    },
+    {
+      "label": "sad",
+      "precision": 0.4979757085020243,
+      "recall": 0.643979057591623,
+      "f1_score": 0.5616438356164384,
+      "support": 191
+    },
+    {
+      "label": "macro avg",
+      "precision": 0.44848105986862946,
+      "recall": 0.4453359130972325,
+      "f1_score": 0.38300183009168154,
+      "support": 1117
+    },
+    {
+      "label": "weighted avg",
+      "precision": 0.451457006649625,
+      "recall": 0.44136078782453,
+      "f1_score": 0.38218548616776926,
+      "support": 1117
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "counts": [
+      [
+        162,
+        6,
+        0,
+        8,
+        12,
+        3
+      ],
+      [
+        29,
+        72,
+        0,
+        13,
+        47,
+        30
+      ],
+      [
+        41,
+        29,
+        1,
+        15,
+        48,
+        56
+      ],
+      [
+        72,
+        16,
+        0,
+        34,
+        60,
+        9
+      ],
+      [
+        6,
+        16,
+        1,
+        13,
+        101,
+        26
+      ],
+      [
+        7,
+        18,
+        0,
+        3,
+        40,
+        123
+      ]
+    ],
+    "normalized": [
+      [
+        0.8482,
+        0.0314,
+        0.0,
+        0.0419,
+        0.0628,
+        0.0157
+      ],
+      [
+        0.1518,
+        0.377,
+        0.0,
+        0.0681,
+        0.2461,
+        0.1571
+      ],
+      [
+        0.2158,
+        0.1526,
+        0.0053,
+        0.0789,
+        0.2526,
+        0.2947
+      ],
+      [
+        0.377,
+        0.0838,
+        0.0,
+        0.178,
+        0.3141,
+        0.0471
+      ],
+      [
+        0.0368,
+        0.0982,
+        0.0061,
+        0.0798,
+        0.6196,
+        0.1595
+      ],
+      [
+        0.0366,
+        0.0942,
+        0.0,
+        0.0157,
+        0.2094,
+        0.644
+      ]
+    ]
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "generated_at": "2026-03-24T19:44:56",
+  "model": {
+    "name": "cnn_bigru_attention_ensemble",
+    "display_name": "CNN-BiGRU Attention Ensemble",
+    "description": "Offline-ready speech emotion ensemble that combines a CNN-BiGRU attention classifier with classical summary-feature models for more stable predictions",
+    "architecture": "cnn_bigru_attention",
+    "ensemble_enabled": false,
+    "ensemble_method": "deep_model_only",
+    "ensemble_components": [
+      "deep_model"
+    ],
+    "parameters": {
+      "epochs_trained": 6,
+      "batch_size": 48,
+      "learning_rate": 0.0008,
+      "weight_decay": 0.0002,
+      "early_stopping_patience": 3,
+      "label_smoothing": 0.05,
+      "input_shape": [
+        3,
+        128,
+        130
+      ],
+      "best_validation_macro_f1": 0.5380031376651716,
+      "device": "cpu"
+    },
+    "feature_config": {
+      "sample_rate": 22050,
+      "duration_seconds": 3,
+      "n_mels": 128,
+      "n_fft": 2048,
+      "hop_length": 512,
+      "input_representation": "log_mel_delta_stack",
+      "input_channels": 3
+    }
+  },
+  "dataset": {
+    "total_samples": 7442,
+    "train_samples": 5209,
+    "validation_samples": 1116,
+    "test_samples": 1117,
+    "labels": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "label_distribution": {
+      "angry": 1271,
+      "disgust": 1271,
+      "fear": 1271,
+      "happy": 1271,
+      "neutral": 1087,
+      "sad": 1271
+    }
+  },
+  "training": {
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.6390254731644227,
+        "train_accuracy": 0.2889230178537147,
+        "validation_loss": 1.4560208730800177,
+        "validation_accuracy": 0.39336917562724016,
+        "validation_macro_f1": 0.35802369430921305,
+        "learning_rate": 0.0007887256910668278
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.5317030480050335,
+        "train_accuracy": 0.3829909771549242,
+        "validation_loss": 1.3885167119323567,
+        "validation_accuracy": 0.4614695340501792,
+        "validation_macro_f1": 0.43462843588250083,
+        "learning_rate": 0.0006730033695622158
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.4621041697122974,
+        "train_accuracy": 0.41562679976962946,
+        "validation_loss": 1.3056213676288564,
+        "validation_accuracy": 0.4883512544802867,
+        "validation_macro_f1": 0.48182282889129713,
+        "learning_rate": 0.00046752208929639265
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.379506066106839,
+        "train_accuracy": 0.46074102514878096,
+        "validation_loss": 1.2301748183465773,
+        "validation_accuracy": 0.5152329749103942,
+        "validation_macro_f1": 0.5045428880691888,
+        "learning_rate": 0.00023989020052976286
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.3273082543847474,
+        "train_accuracy": 0.4799385678633135,
+        "validation_loss": 1.1921252159662143,
+        "validation_accuracy": 0.5421146953405018,
+        "validation_macro_f1": 0.5380031376651716,
+        "learning_rate": 6.500414368873718e-05
+      },
+      {
+        "epoch": 6,
+        "train_loss": 1.312430767048158,
+        "train_accuracy": 0.4830101746976387,
+        "validation_loss": 1.1798686032654138,
+        "validation_accuracy": 0.5412186379928315,
+        "validation_macro_f1": 0.531186144718625,
+        "learning_rate": 4.056947018728852e-07
+      }
+    ],
+    "class_weights": {
+      "angry": 0.9732630848884583,
+      "disgust": 0.9721695184707642,
+      "fear": 0.9721695184707642,
+      "happy": 0.9732630848884583,
+      "neutral": 1.1369656324386597,
+      "sad": 0.9721695184707642
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.5421146953405018,
+    "balanced_accuracy": 0.5453025812853851,
+    "macro_precision": 0.5383107386065386,
+    "macro_recall": 0.5453025812853851,
+    "macro_f1": 0.5380031376651716,
+    "weighted_precision": 0.5369919300881325,
+    "weighted_recall": 0.5421146953405018,
+    "weighted_f1": 0.5357338321333341
+  },
+  "test_metrics": {
+    "accuracy": 0.5550581915846016,
+    "balanced_accuracy": 0.5574137500626909,
+    "macro_precision": 0.5624382506975704,
+    "macro_recall": 0.5574137500626909,
+    "macro_f1": 0.5532616043025662,
+    "weighted_precision": 0.5628596500634334,
+    "weighted_recall": 0.5550581915846016,
+    "weighted_f1": 0.5522440001239247
+  },
+  "classification_report": [
+    {
+      "label": "angry",
+      "precision": 0.7209302325581395,
+      "recall": 0.6492146596858639,
+      "f1_score": 0.6831955922865014,
+      "support": 191
+    },
+    {
+      "label": "disgust",
+      "precision": 0.627906976744186,
+      "recall": 0.42408376963350786,
+      "f1_score": 0.50625,
+      "support": 191
+    },
+    {
+      "label": "fear",
+      "precision": 0.4759036144578313,
+      "recall": 0.41578947368421054,
+      "f1_score": 0.4438202247191011,
+      "support": 190
+    },
+    {
+      "label": "happy",
+      "precision": 0.47317073170731705,
+      "recall": 0.5078534031413613,
+      "f1_score": 0.4898989898989899,
+      "support": 191
+    },
+    {
+      "label": "neutral",
+      "precision": 0.5487179487179488,
+      "recall": 0.656441717791411,
+      "f1_score": 0.5977653631284916,
+      "support": 163
+    },
+    {
+      "label": "sad",
+      "precision": 0.528,
+      "recall": 0.6910994764397905,
+      "f1_score": 0.5986394557823129,
+      "support": 191
+    },
+    {
+      "label": "macro avg",
+      "precision": 0.5624382506975704,
+      "recall": 0.5574137500626909,
+      "f1_score": 0.5532616043025662,
+      "support": 1117
+    },
+    {
+      "label": "weighted avg",
+      "precision": 0.5628596500634334,
+      "recall": 0.5550581915846016,
+      "f1_score": 0.5522440001239247,
+      "support": 1117
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "angry",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "counts": [
+      [
+        124,
+        14,
+        8,
+        31,
+        10,
+        4
+      ],
+      [
+        19,
+        81,
+        16,
+        14,
+        25,
+        36
+      ],
+      [
+        7,
+        4,
+        79,
+        36,
+        17,
+        47
+      ],
+      [
+        19,
+        15,
+        39,
+        97,
+        17,
+        4
+      ],
+      [
+        1,
+        6,
+        8,
+        14,
+        107,
+        27
+      ],
+      [
+        2,
+        9,
+        16,
+        13,
+        19,
+        132
+      ]
+    ],
+    "normalized": [
+      [
+        0.6492,
+        0.0733,
+        0.0419,
+        0.1623,
+        0.0524,
+        0.0209
+      ],
+      [
+        0.0995,
+        0.4241,
+        0.0838,
+        0.0733,
+        0.1309,
+        0.1885
+      ],
+      [
+        0.0368,
+        0.0211,
+        0.4158,
+        0.1895,
+        0.0895,
+        0.2474
+      ],
+      [
+        0.0995,
+        0.0785,
+        0.2042,
+        0.5079,
+        0.089,
+        0.0209
+      ],
+      [
+        0.0061,
+        0.0368,
+        0.0491,
+        0.0859,
+        0.6564,
+        0.1656
+      ],
+      [
+        0.0105,
+        0.0471,
+        0.0838,
+        0.0681,
+        0.0995,
+        0.6911
+      ]
+    ]
+  },
+  "component_metrics": {
+    "deep_model": {
+      "validation": {
+        "accuracy": 0.5421146953405018,
+        "balanced_accuracy": 0.5453025812853851,
+        "macro_precision": 0.5383107386065386,
+        "macro_recall": 0.5453025812853851,
+        "macro_f1": 0.5380031376651716,
+        "weighted_precision": 0.5369919300881325,
+        "weighted_recall": 0.5421146953405018,
+        "weighted_f1": 0.5357338321333341
+      },
+      "test": {
+        "accuracy": 0.5550581915846016,
+        "balanced_accuracy": 0.5574137500626909,
+        "macro_precision": 0.5624382506975704,
+        "macro_recall": 0.5574137500626909,
+        "macro_f1": 0.5532616043025662,
+        "weighted_precision": 0.5628596500634334,
+        "weighted_recall": 0.5550581915846016,
+        "weighted_f1": 0.5522440001239247
+      }
+    }
+  }
+}
