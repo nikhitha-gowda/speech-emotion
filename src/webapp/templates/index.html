@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-max-upload-bytes="{{ max_upload_bytes }}" data-accepted-formats="{{ accepted_formats }}">
+    <div class="page-shell">
+        <div class="background-orb orb-one"></div>
+        <div class="background-orb orb-two"></div>
+
+        <header class="hero">
+            <div class="hero-copy">
+                <h1>{{ project_name }}</h1>
+                <p class="hero-subtitle">Speech emotion prediction and evaluation dashboard</p>
+
+                <div class="hero-facts">
+                    <span class="fact-pill">Audio upload and browser recording</span>
+                    <span class="fact-pill">Prediction confidence and class ranking</span>
+                    <span class="fact-pill">Accuracy, F1-score, and confusion matrix</span>
+                </div>
+            </div>
+
+            <div class="hero-status">
+                <div class="status-card">
+                    <span class="status-label">Model</span>
+                    <strong id="modelDisplayName">{{ model_display_name }}</strong>
+                    <span class="status-detail"></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="action-grid">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Input</p>
+                            <h2>Upload audio or speech</h2>
+                        </div>
+                    </div>
+                    <p class="panel-note">Upload a voice clip from your system. The app trims silence, scans the speech in short windows, and predicts the dominant emotion.</p>
+                    <div class="upload-section">
+                        <input type="file" id="audioFile" accept="audio/*" class="file-input">
+                        <label for="audioFile" id="uploadDropzone" class="file-label">
+                            <span class="upload-icon">WAV</span>
+                            <span class="upload-text">Choose or drop an audio clip</span>
+                            <span class="upload-subtext">Supports {{ accepted_formats }} up to {{ max_upload_mb }} MB</span>
+                        </label>
+                        <div id="fileName" class="file-name">No file selected</div>
+                        <div id="fileMeta" class="file-meta">The selected clip will be previewed here before analysis.</div>
+                        <audio id="uploadedAudio" class="recorded-audio hidden" controls></audio>
+                    </div>
+                    <button id="uploadBtn" class="btn btn-primary" disabled>Analyze Uploaded Audio</button>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Input</p>
+                            <h2>Record from browser</h2>
+                        </div>
+                    </div>
+                    <p class="panel-note">Useful for live demonstrations. Speak clearly for two to five seconds before stopping the recording.</p>
+                    <div class="record-section">
+                        <button id="recordBtn" class="btn btn-record">
+                            <span id="recordIcon">REC</span>
+                            <span id="recordText">Start Recording</span>
+                        </button>
+                        <div id="recordingStatus" class="recording-status">Microphone idle</div>
+                        <audio id="recordedAudio" class="recorded-audio hidden" controls></audio>
+                    </div>
+                    <button id="analyzeRecordedBtn" class="btn btn-secondary hidden">Analyze Recorded Audio</button>
+                </article>
+            </section>
+
+            <section id="loadingCard" class="panel loading-panel hidden">
+                <div class="loader"></div>
+                <div>
+                    <p class="eyebrow">Analyzing</p>
+                    <h2>Processing the audio signal</h2>
+                    <p class="panel-note">Preparing the waveform, extracting spectrogram features, and running the classifier.</p>
+                </div>
+            </section>
+
+            <section id="errorCard" class="panel error-panel hidden">
+                <p class="eyebrow">Issue</p>
+                <h2>Request could not be completed</h2>
+                <p id="errorMessage"></p>
+            </section>
+
+            <section id="resultCard" class="panel result-panel hidden">
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Prediction</p>
+                        <h2>Emotion detection result</h2>
+                    </div>
+                </div>
+                <div class="result-grid">
+                    <div class="result-summary">
+                        <div id="predictedEmotion" class="emotion-label"></div>
+                        <div id="confidenceScore" class="confidence-score"></div>
+                        <div id="predictionNote" class="prediction-note"></div>
+                        <div id="resultBadges" class="result-badges"></div>
+                    </div>
+                    <div>
+                        <h3>Probability by class</h3>
+                        <p class="panel-note">Higher values indicate the model's stronger preference for a given emotion class.</p>
+                        <div id="emotionChart" class="emotion-chart"></div>
+                        <div class="ranked-predictions-wrap">
+                            <h3>Top alternatives</h3>
+                            <p class="panel-note">The highest-ranked classes after aggregation across the detected speech segments.</p>
+                            <div id="rankedPredictions" class="ranked-predictions"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="performanceCard" class="panel performance-panel">
+                <div class="panel-head">
+                    <div>
+                        <p class="eyebrow">Model Performance</p>
+                        <h2>Confusion matrix and classification report</h2>
+                    </div>
+                    <p id="performanceMeta" class="panel-note">Waiting for saved evaluation metrics.</p>
+                </div>
+
+                <div id="metricsEmpty" class="empty-state">
+                    Train the project once to generate accuracy, precision, recall, F1-score, confusion matrix, and classification report data.
+                </div>
+
+                <div id="performanceContent" class="performance-content hidden">
+                    <div class="metric-grid">
+                        <article class="metric-card">
+                            <span>Test Accuracy</span>
+                            <strong id="metricAccuracy">-</strong>
+                        </article>
+                        <article class="metric-card">
+                            <span>Balanced Accuracy</span>
+                            <strong id="metricBalancedAccuracy">-</strong>
+                        </article>
+                        <article class="metric-card">
+                            <span>Macro Precision</span>
+                            <strong id="metricPrecision">-</strong>
+                        </article>
+                        <article class="metric-card">
+                            <span>Macro Recall</span>
+                            <strong id="metricRecall">-</strong>
+                        </article>
+                        <article class="metric-card">
+                            <span>Macro F1-Score</span>
+                            <strong id="metricF1">-</strong>
+                        </article>
+                        <article class="metric-card">
+                            <span>Validation Accuracy</span>
+                            <strong id="metricValidationAccuracy">-</strong>
+                        </article>
+                    </div>
+
+                    <div class="performance-grid">
+                        <section class="subpanel">
+                            <div class="subpanel-head">
+                                <div>
+                                    <h3>Confusion Matrix</h3>
+                                    <p class="panel-note">Rows are actual labels and columns are predictions.</p>
+                                </div>
+                            </div>
+                            <div id="confusionMatrix" class="matrix-wrapper"></div>
+                        </section>
+
+                        <section class="subpanel">
+                            <div class="subpanel-head">
+                                <div>
+                                    <h3>Classification Report</h3>
+                                    <p class="panel-note">Per-class precision, recall, F1-score, and support from the test split.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Label</th>
+                                            <th>Precision</th>
+                                            <th>Recall</th>
+                                            <th>F1-Score</th>
+                                            <th>Support</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="classificationReportBody"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
