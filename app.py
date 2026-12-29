@@ -1,11 +1,9 @@
-"""Root Flask entrypoint."""
+"""Compatibility entrypoint for the FastAPI backend."""
 
-from runtime_bootstrap import ensure_runtime_dependencies
-
-ensure_runtime_dependencies(("numpy", "flask", "flask_cors", "sklearn", "librosa", "torch", "transformers"))
-
-from src.webapp.app import app, main
+from backend.api import app
 
 
 if __name__ == "__main__":
-    main()
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)

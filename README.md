@@ -8,65 +8,78 @@ Speech emotion detection project with a Flask dashboard, browser recording suppo
 speech-emotion/
 |-- app.py
 |-- train.py
-|-- install.bat
-|-- install.ps1
-|-- run_app.bat
-|-- run_train.bat
 |-- requirements.txt
-|-- runtime_bootstrap.py
-|-- launch_with_system_python.py
-|-- docs/
+|-- backend/
+|   `-- src/
+|       |-- audio/
+|       |-- core/
+|       `-- ml/
+|-- frontend/
+|   |-- static/
+|   `-- templates/
+|-- dataset/
+|   `-- AudioWAV/
+|-- readme/
+|   `-- docs/
 |-- models/
-|-- scripts/
-|-- src/
-|   |-- audio/
-|   |-- core/
-|   |-- ml/
-|   `-- webapp/
 ```
 
-The training dataset, Python runtimes, large transformer checkpoint, and reference PDF are not included in this public source repository. Place training audio under `AudioWAV/` to train locally. The app recreates runtime folders such as `uploads/` and `models/feature_cache/` when needed.
+Place training audio under `dataset/AudioWAV/`. The app recreates runtime folders such as `uploads/` and `models/feature_cache/` when needed.
 
 ## Active Runtime Paths
 
-- `app.py` loads the web server from `src/webapp/app.py`.
+- `app.py` loads the web server from `backend/src/webapp/app.py`.
 - `train.py` dispatches to the hybrid trainer by default and can switch to the transformer trainer with `SER_TRAINER=transformer`.
-- When system Python is used, missing dependencies are loaded from the project package set ahead of global packages to keep compiled libraries compatible.
 
-## Saved Models
+## Active Model
 
-- `models/cnn_bigru_attention_ensemble.pt`
-- `models/cnn_bigru_attention_ensemble_metrics.json`
-- `models/label_encoder.pkl`
-
-The compact CNN-BiGRU checkpoint is included for offline inference. The larger Wav2Vec2 transformer checkpoint and legacy checkpoint are excluded; if you add the transformer files locally, the app will prefer them.
+The app loads the existing `models/wav2vec2_emotion_transfer/` checkpoint when present, with its saved metrics and shared label encoder. Its input is mono audio at 16 kHz, evaluated in overlapping 6-second windows. The saved model recognizes angry, disgust, fear, happy, neutral, and sad.
 
 ## Setup
 
-Install dependencies:
+Create a virtual environment and install dependencies:
 
 ```powershell
-.\install.bat
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 Train the default hybrid model:
 
 ```powershell
-.\run_train.bat
+python train.py
 ```
 
 Run the web app:
 
 ```powershell
-.\run_app.bat
+python app.py
 ```
 
-The app runs at `http://localhost:5000`.
+## React and FastAPI app
+
+Open this project in VS Code. In one terminal, install and start the backend:
+
+```powershell
+cd C:\Users\nikhi\Downloads\speech-emotion\speech-emotion
+.\.venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, install and start the frontend:
+
+```powershell
+cd C:\Users\nikhi\Downloads\speech-emotion\speech-emotion\frontend
+npm.cmd install
+npm.cmd run dev -- --host 127.0.0.1
+```
+
+Open `http://localhost:5173`. The FastAPI documentation is at `http://localhost:8000/docs`.
+
 
 ## API Endpoints
 
-- `GET /`
-- `GET /health`
-- `GET /metrics`
-- `POST /predict`
-- `POST /predict_array`
+- `GET /api/health`
+- `GET /api/model`
+- `POST /api/predict`
+- `POST /api/predict-array`
