@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Sparkles } from '@react-three/drei'
-import * as THREE from 'three'
+import { BackSide, CanvasTexture, SRGBColorSpace, Vector3 } from 'three'
 
 const moods = {
   angry: { face: '😠', color: '#ff5874' },
@@ -141,8 +141,8 @@ function EmojiBody({ emotion = 'neutral', volume = 0.2, pitch = 0.5 }) {
     context.shadowColor = mood.color
     context.shadowBlur = 34
     context.fillText(mood.face, 256, 260)
-    const result = new THREE.CanvasTexture(canvas)
-    result.colorSpace = THREE.SRGBColorSpace
+    const result = new CanvasTexture(canvas)
+    result.colorSpace = SRGBColorSpace
     return result
   }, [mood.face])
 
@@ -150,7 +150,7 @@ function EmojiBody({ emotion = 'neutral', volume = 0.2, pitch = 0.5 }) {
     if (!group.current) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const breath = 1 + Math.sin(clock.elapsedTime * 1.5) * 0.025 + volume * 0.08
-    group.current.scale.lerp(new THREE.Vector3(breath, breath, breath), reduced ? 1 : 0.08)
+    group.current.scale.lerp(new Vector3(breath, breath, breath), reduced ? 1 : 0.08)
     if (!reduced) {
       group.current.rotation.y = Math.sin(clock.elapsedTime * 0.32) * (0.12 + pitch * 0.08)
       group.current.rotation.x = emotion === 'fear' ? Math.sin(clock.elapsedTime * 12) * 0.025 : 0
@@ -177,7 +177,7 @@ function EmojiBody({ emotion = 'neutral', volume = 0.2, pitch = 0.5 }) {
       </mesh>
       <mesh scale={1.04}>
         <sphereGeometry args={[1.15, 48, 48]} />
-        <meshBasicMaterial color={mood.color} transparent opacity={0.055} side={THREE.BackSide} />
+        <meshBasicMaterial color={mood.color} transparent opacity={0.055} side={BackSide} />
       </mesh>
       <mesh position={[0, 0, 1.12]}>
         <planeGeometry args={[1.5, 1.5]} />

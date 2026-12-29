@@ -1,8 +1,10 @@
+import { lazy, Suspense } from 'react'
 import { NavLink, Route, Routes } from 'react-router-dom'
-import Home from './pages/Home'
-import Detect from './pages/Detect'
-import HowItWorks from './pages/HowItWorks'
-import About from './pages/About'
+
+const Home = lazy(() => import('./pages/Home'))
+const Detect = lazy(() => import('./pages/Detect'))
+const HowItWorks = lazy(() => import('./pages/HowItWorks'))
+const About = lazy(() => import('./pages/About'))
 
 export default function App() {
   return (
@@ -19,12 +21,14 @@ export default function App() {
           <NavLink to="/about">About</NavLink>
         </nav>
       </header>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/detect" element={<Detect />} />
-        <Route path="/how-it-works" element={<HowItWorks />} />
-        <Route path="/about" element={<About />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/detect" element={<Detect />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/about" element={<About />} />
+        </Routes>
+      </Suspense>
     </div>
   )
 }
