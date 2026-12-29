@@ -17,7 +17,7 @@ export default function Detect() {
   const streamRef = useRef(null)
 
   useEffect(() => {
-    if (!API_BASE_URL) {
+    if (API_CONFIGURATION_ERROR) {
       setError(API_CONFIGURATION_ERROR)
       return () => stopRecording()
     }
@@ -40,7 +40,7 @@ export default function Detect() {
   }
 
   async function predictSamples(samples) {
-    if (!API_BASE_URL) {
+    if (API_CONFIGURATION_ERROR) {
       setError(API_CONFIGURATION_ERROR)
       return
     }
