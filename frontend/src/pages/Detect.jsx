@@ -74,7 +74,7 @@ export default function Detect() {
     setBusy(true)
     setError('')
     try {
-      const samples = await decodeAndResample(file)
+      const samples = await decodeAndResample(file, model?.sample_rate || 16000)
       await predictSamples(samples)
     } catch (err) {
       setError(err.message || 'This audio file could not be decoded.')
@@ -100,7 +100,9 @@ export default function Detect() {
       let chunks = []
       let collected = 0
       let inFlight = false
-      const windowLength = Math.round(context.sampleRate * CLIP_SECONDS)
+      const clipSeconds = model?.clip_length_seconds || CLIP_SECONDS
+      const targetSampleRate = model?.sample_rate || 16000
+      const windowLength = Math.round(context.sampleRate * clipSeconds)
       const stepLength = Math.floor(windowLength / 2)
 
       processor.onaudioprocess = (event) => {
@@ -121,7 +123,7 @@ export default function Detect() {
         chunks = [tail]
         collected = tail.length
         inFlight = true
-        resampleWindow(windowSamples, context.sampleRate)
+        resampleWindow(windowSamples, context.sampleRate, targetSampleRate, clipSeconds)
           .then(predictSamples)
           .catch((err) => setError(err.message || 'The live audio window could not be analyzed.'))
           .finally(() => { inFlight = false })

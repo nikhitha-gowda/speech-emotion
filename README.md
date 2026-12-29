@@ -33,7 +33,7 @@ Place training audio under `dataset/AudioWAV/`. The app recreates runtime folder
 
 ## Active Model
 
-The app loads the existing `models/wav2vec2_emotion_transfer/` checkpoint when present, with its saved metrics and shared label encoder. Its input is mono audio at 16 kHz, evaluated in overlapping 6-second windows. The saved model recognizes angry, disgust, fear, happy, neutral, and sad.
+The app prefers `models/wav2vec2_emotion_transfer/` when that local checkpoint is present; otherwise it falls back to the tracked CNN-BiGRU checkpoint. The frontend reads the selected model's sample rate and clip length from the API. The saved models recognize angry, disgust, fear, happy, neutral, and sad.
 
 ## Setup
 

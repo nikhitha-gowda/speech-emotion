@@ -14,9 +14,14 @@ async function resampleAudio(samples, inputRate, targetRate) {
   return rendered.getChannelData(0)
 }
 
-export async function resampleWindow(samples, inputRate, targetRate = TARGET_RATE) {
+export async function resampleWindow(
+  samples,
+  inputRate,
+  targetRate = TARGET_RATE,
+  clipSeconds = CLIP_SECONDS,
+) {
   const rendered = await resampleAudio(samples, inputRate, targetRate)
-  const targetLength = targetRate * CLIP_SECONDS
+  const targetLength = Math.round(targetRate * clipSeconds)
   const output = rendered.slice(0, targetLength)
   if (output.length === targetLength) return Array.from(output)
   return Array.from(output).concat(new Array(targetLength - output.length).fill(0))
