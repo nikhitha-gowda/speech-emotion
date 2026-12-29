@@ -76,6 +76,17 @@ npm.cmd run dev -- --host 127.0.0.1
 
 Open `http://localhost:5173`. The FastAPI documentation is at `http://localhost:8000/docs`.
 
+### Deploying the frontend on Vercel
+
+Do not deploy the FastAPI model backend as a Vercel Function: the PyTorch runtime and model exceed Vercel's 500 MB function bundle limit. Deploy the frontend with Vercel's project root set to `frontend/`, and deploy FastAPI separately on a container-capable host with enough memory and disk for the model.
+
+Set these deployment environment variables:
+
+- Vercel frontend: `VITE_API_BASE_URL=https://<your-backend-host>`
+- Backend: `CORS_ORIGINS=https://<your-frontend-domain>`
+
+The local frontend API URL defaults to `http://localhost:8000`; `frontend/.env.example` shows the local setting.
+
 
 ## API Endpoints
 

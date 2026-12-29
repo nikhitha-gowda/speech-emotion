@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+import { API_BASE_URL } from '../config'
 
 export default function About() {
   const [model, setModel] = useState(null)
   useEffect(() => {
-    fetch('http://localhost:8000/api/model')
+    fetch(`${API_BASE_URL}/api/model`)
       .then((response) => response.ok ? response.json() : null)
       .then(setModel)
       .catch(() => setModel(null))

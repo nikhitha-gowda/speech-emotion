@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import EmotionEmoji from '../components/EmotionEmoji'
 import { CLIP_SECONDS, decodeAndResample, resampleWindow, rms } from '../audio'
-
-const API = 'http://localhost:8000'
+import { API_BASE_URL } from '../config'
 const ALLOWED_AUDIO_TYPES = new Set(['wav', 'mp3', 'm4a', 'flac', 'ogg'])
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 
@@ -18,7 +17,7 @@ export default function Detect() {
   const streamRef = useRef(null)
 
   useEffect(() => {
-    fetch(`${API}/api/model`)
+    fetch(`${API_BASE_URL}/api/model`)
       .then(async (response) => {
         const payload = await response.json()
         if (!response.ok) throw new Error(payload.detail || 'Model backend unavailable.')
@@ -42,7 +41,7 @@ export default function Detect() {
     setBusy(true)
     setError('')
     try {
-      const response = await fetch(`${API}/api/predict-array`, {
+      const response = await fetch(`${API_BASE_URL}/api/predict-array`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ audio_data: samples, sample_rate: model?.sample_rate || 16000 }),
