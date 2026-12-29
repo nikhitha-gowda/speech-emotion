@@ -74,7 +74,7 @@ npm.cmd install
 npm.cmd run dev -- --host 127.0.0.1
 ```
 
-Open `http://localhost:5173`. The FastAPI documentation is at `http://localhost:8000/docs`.
+Open `http://localhost:5173`. The frontend sends `/api` requests through Vite's development proxy to FastAPI at `http://127.0.0.1:8000`, so start the backend first. The FastAPI documentation is at `http://localhost:8000/docs`.
 
 ### Deploying the frontend on Vercel
 
@@ -82,10 +82,10 @@ Do not deploy the FastAPI model backend as a Vercel Function: the PyTorch runtim
 
 Set these deployment environment variables:
 
-- Vercel frontend: `VITE_API_BASE_URL=https://<your-backend-host>`
+- Vercel frontend: `VITE_API_BASE_URL=https://<your-backend-host>` (the public FastAPI base URL, without `/api`)
 - Backend: `CORS_ORIGINS=https://<your-frontend-domain>`
 
-The local frontend API URL defaults to `http://localhost:8000`; `frontend/.env.example` shows the local setting.
+Set the Vercel environment variable before building, then redeploy. For local development, leave `VITE_API_BASE_URL` unset; Vite proxies `/api` requests to the local FastAPI server. If the deployed Detect page reports "Could not reach the model API", check that `https://<your-backend-host>/api/health` opens and that `CORS_ORIGINS` exactly matches the deployed frontend origin (scheme and hostname only, no route). Vercel will return 404 for `/api/health` until the FastAPI backend is deployed separately; the frontend URL alone cannot serve model predictions.
 
 
 ## API Endpoints

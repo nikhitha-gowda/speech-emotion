@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import EmotionEmoji from '../components/EmotionEmoji'
 import { CLIP_SECONDS, decodeAndResample, resampleWindow, rms } from '../audio'
-import { API_BASE_URL } from '../config'
+import { API_BASE_URL, API_CONFIGURATION_ERROR } from '../config'
 const ALLOWED_AUDIO_TYPES = new Set(['wav', 'mp3', 'm4a', 'flac', 'ogg'])
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 
@@ -17,6 +17,10 @@ export default function Detect() {
   const streamRef = useRef(null)
 
   useEffect(() => {
+    if (!API_BASE_URL) {
+      setError(API_CONFIGURATION_ERROR)
+      return () => stopRecording()
+    }
     fetch(`${API_BASE_URL}/api/model`)
       .then(async (response) => {
         const payload = await response.json()
@@ -24,7 +28,9 @@ export default function Detect() {
         return payload
       })
       .then(setModel)
-      .catch((err) => setError(`Backend connection/model error: ${err.message}`))
+      .catch((err) => setError(
+        `Could not reach the model API. Check VITE_API_BASE_URL, that the backend is public, and that CORS_ORIGINS includes this frontend's exact origin. ${err.message}`,
+      ))
     return () => stopRecording()
   }, [])
 
@@ -34,6 +40,10 @@ export default function Detect() {
   }
 
   async function predictSamples(samples) {
+    if (!API_BASE_URL) {
+      setError(API_CONFIGURATION_ERROR)
+      return
+    }
     if (rms(samples) < 0.01) {
       setError('No audible voice detected. Move closer or try again.')
       return
