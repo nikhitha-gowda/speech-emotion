@@ -80,6 +80,8 @@ Open `http://localhost:5173`. The frontend sends `/api` requests through Vite's 
 
 Do not deploy the FastAPI model backend as a Vercel Function: the PyTorch runtime and model exceed Vercel's 500 MB function bundle limit. Deploy the frontend with Vercel's project root set to `frontend/`, and deploy FastAPI separately on a container-capable host with enough memory and disk for the model.
 
+For the backend deployment, set the project root to the repository root and use `main:app` as the FastAPI/ASGI entrypoint. If the host requires a start command, use `uvicorn main:app --host 0.0.0.0 --port $PORT`. The root `main.py` exports the FastAPI application from `backend.api`; this avoids autodetection failures when a host only searches conventional entrypoint names.
+
 Set these deployment environment variables:
 
 - Vercel frontend: `VITE_API_BASE_URL=https://<your-backend-host>` (the public FastAPI base URL, without `/api`)
