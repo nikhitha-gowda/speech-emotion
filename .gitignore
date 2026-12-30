@@ -11,6 +11,9 @@ venv/
 env/
 ENV/
 env.*/
+site-packages/
+__pypackages__/
+.python_packages/
 __init__.py
 **/__init__.py
 * - Copy.py
